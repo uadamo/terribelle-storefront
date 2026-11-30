@@ -1,5 +1,6 @@
+import {realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {defineConfig} from 'vite';
+import {defineConfig, searchForWorkspaceRoot} from 'vite';
 import {hydrogen} from '@shopify/hydrogen/vite';
 import {oxygen} from '@shopify/mini-oxygen/vite';
 import {reactRouter} from '@react-router/dev/vite';
@@ -42,5 +43,11 @@ export default defineConfig({
   },
   server: {
     allowedHosts: ['.tryhydrogen.dev'],
+    fs: {
+      // On macOS the shell's path can differ in letter case (or via a symlink) from
+      // the real one, and Vite then refuses Hydrogen's own dev files ("Denied ID
+      // .../virtual-routes/assets/styles.css?url"). Allow the real path as well.
+      allow: [searchForWorkspaceRoot(process.cwd()), realpathSync.native(process.cwd())],
+    },
   },
 });
