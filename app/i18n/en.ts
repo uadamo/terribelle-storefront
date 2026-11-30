@@ -83,6 +83,7 @@ export const en = {
   'l10n.autoApply': 'The page updates as soon as you choose.',
   'home.discover': 'Explore the collection',
   'home.featuredTitle': 'Featured',
+  'home.featuredPieces': 'Featured pieces',
   'home.viewAll': 'View all pieces',
 
   // Product feed

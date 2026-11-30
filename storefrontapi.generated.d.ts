@@ -348,13 +348,41 @@ export type VideoMediaFragment = Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
   >;
 };
 
+export type FeaturedPieceFragment = Pick<
+  StorefrontAPI.Product,
+  'id' | 'handle' | 'title' | 'productType' | 'description'
+> & {
+  bespoke?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Metafield, 'value'>>;
+  priceRange: {
+    minVariantPrice: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+  };
+  images: {
+    nodes: Array<
+      Pick<StorefrontAPI.Image, 'id' | 'url' | 'altText' | 'width' | 'height'>
+    >;
+  };
+};
+
 export type CampaignFieldsFragment = {
-  presenter?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
   title?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
-  credits?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
   cta?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
   featured?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
   video?: StorefrontAPI.Maybe<{
+    reference?: StorefrontAPI.Maybe<
+      Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
+        sources: Array<
+          Pick<
+            StorefrontAPI.VideoSource,
+            'url' | 'mimeType' | 'width' | 'height'
+          >
+        >;
+        previewImage?: StorefrontAPI.Maybe<
+          Pick<StorefrontAPI.Image, 'url' | 'width' | 'height' | 'altText'>
+        >;
+      }
+    >;
+  }>;
+  videoSecondary?: StorefrontAPI.Maybe<{
     reference?: StorefrontAPI.Maybe<
       Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
         sources: Array<
@@ -379,51 +407,26 @@ export type CampaignFieldsFragment = {
   collection?: StorefrontAPI.Maybe<{
     reference?: StorefrontAPI.Maybe<
       Pick<StorefrontAPI.Collection, 'handle' | 'title'> & {
-        products: {
-          nodes: Array<
-            Pick<
-              StorefrontAPI.Product,
-              | 'id'
-              | 'handle'
-              | 'title'
-              | 'productType'
-              | 'description'
-              | 'availableForSale'
-            > & {
-              options: Array<
-                Pick<StorefrontAPI.ProductOption, 'name'> & {
-                  optionValues: Array<
-                    Pick<StorefrontAPI.ProductOptionValue, 'name'>
-                  >;
-                }
-              >;
-              bespoke?: StorefrontAPI.Maybe<
-                Pick<StorefrontAPI.Metafield, 'value'>
-              >;
-              edition?: StorefrontAPI.Maybe<
-                Pick<StorefrontAPI.Metafield, 'value'>
-              >;
-              priceRange: {
-                minVariantPrice: Pick<
-                  StorefrontAPI.MoneyV2,
-                  'amount' | 'currencyCode'
-                >;
-                maxVariantPrice: Pick<
-                  StorefrontAPI.MoneyV2,
-                  'amount' | 'currencyCode'
-                >;
-              };
-              images: {
-                nodes: Array<
+        videos?: StorefrontAPI.Maybe<{
+          references?: StorefrontAPI.Maybe<{
+            nodes: Array<
+              Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
+                sources: Array<
                   Pick<
-                    StorefrontAPI.Image,
-                    'id' | 'url' | 'altText' | 'width' | 'height'
+                    StorefrontAPI.VideoSource,
+                    'url' | 'mimeType' | 'width' | 'height'
                   >
                 >;
-              };
-            }
-          >;
-        };
+                previewImage?: StorefrontAPI.Maybe<
+                  Pick<
+                    StorefrontAPI.Image,
+                    'url' | 'width' | 'height' | 'altText'
+                  >
+                >;
+              }
+            >;
+          }>;
+        }>;
       }
     >;
   }>;
@@ -437,18 +440,27 @@ export type HomeQueryVariables = StorefrontAPI.Exact<{
 export type HomeQuery = {
   campaigns: {
     nodes: Array<{
-      presenter?: StorefrontAPI.Maybe<
-        Pick<StorefrontAPI.MetaobjectField, 'value'>
-      >;
       title?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
-      credits?: StorefrontAPI.Maybe<
-        Pick<StorefrontAPI.MetaobjectField, 'value'>
-      >;
       cta?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
       featured?: StorefrontAPI.Maybe<
         Pick<StorefrontAPI.MetaobjectField, 'value'>
       >;
       video?: StorefrontAPI.Maybe<{
+        reference?: StorefrontAPI.Maybe<
+          Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
+            sources: Array<
+              Pick<
+                StorefrontAPI.VideoSource,
+                'url' | 'mimeType' | 'width' | 'height'
+              >
+            >;
+            previewImage?: StorefrontAPI.Maybe<
+              Pick<StorefrontAPI.Image, 'url' | 'width' | 'height' | 'altText'>
+            >;
+          }
+        >;
+      }>;
+      videoSecondary?: StorefrontAPI.Maybe<{
         reference?: StorefrontAPI.Maybe<
           Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
             sources: Array<
@@ -473,51 +485,26 @@ export type HomeQuery = {
       collection?: StorefrontAPI.Maybe<{
         reference?: StorefrontAPI.Maybe<
           Pick<StorefrontAPI.Collection, 'handle' | 'title'> & {
-            products: {
-              nodes: Array<
-                Pick<
-                  StorefrontAPI.Product,
-                  | 'id'
-                  | 'handle'
-                  | 'title'
-                  | 'productType'
-                  | 'description'
-                  | 'availableForSale'
-                > & {
-                  options: Array<
-                    Pick<StorefrontAPI.ProductOption, 'name'> & {
-                      optionValues: Array<
-                        Pick<StorefrontAPI.ProductOptionValue, 'name'>
-                      >;
-                    }
-                  >;
-                  bespoke?: StorefrontAPI.Maybe<
-                    Pick<StorefrontAPI.Metafield, 'value'>
-                  >;
-                  edition?: StorefrontAPI.Maybe<
-                    Pick<StorefrontAPI.Metafield, 'value'>
-                  >;
-                  priceRange: {
-                    minVariantPrice: Pick<
-                      StorefrontAPI.MoneyV2,
-                      'amount' | 'currencyCode'
-                    >;
-                    maxVariantPrice: Pick<
-                      StorefrontAPI.MoneyV2,
-                      'amount' | 'currencyCode'
-                    >;
-                  };
-                  images: {
-                    nodes: Array<
+            videos?: StorefrontAPI.Maybe<{
+              references?: StorefrontAPI.Maybe<{
+                nodes: Array<
+                  Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
+                    sources: Array<
                       Pick<
-                        StorefrontAPI.Image,
-                        'id' | 'url' | 'altText' | 'width' | 'height'
+                        StorefrontAPI.VideoSource,
+                        'url' | 'mimeType' | 'width' | 'height'
                       >
                     >;
-                  };
-                }
-              >;
-            };
+                    previewImage?: StorefrontAPI.Maybe<
+                      Pick<
+                        StorefrontAPI.Image,
+                        'url' | 'width' | 'height' | 'altText'
+                      >
+                    >;
+                  }
+                >;
+              }>;
+            }>;
           }
         >;
       }>;
@@ -526,13 +513,7 @@ export type HomeQuery = {
   feed?: StorefrontAPI.Maybe<{
     campaign?: StorefrontAPI.Maybe<{
       reference?: StorefrontAPI.Maybe<{
-        presenter?: StorefrontAPI.Maybe<
-          Pick<StorefrontAPI.MetaobjectField, 'value'>
-        >;
         title?: StorefrontAPI.Maybe<
-          Pick<StorefrontAPI.MetaobjectField, 'value'>
-        >;
-        credits?: StorefrontAPI.Maybe<
           Pick<StorefrontAPI.MetaobjectField, 'value'>
         >;
         cta?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
@@ -540,6 +521,24 @@ export type HomeQuery = {
           Pick<StorefrontAPI.MetaobjectField, 'value'>
         >;
         video?: StorefrontAPI.Maybe<{
+          reference?: StorefrontAPI.Maybe<
+            Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
+              sources: Array<
+                Pick<
+                  StorefrontAPI.VideoSource,
+                  'url' | 'mimeType' | 'width' | 'height'
+                >
+              >;
+              previewImage?: StorefrontAPI.Maybe<
+                Pick<
+                  StorefrontAPI.Image,
+                  'url' | 'width' | 'height' | 'altText'
+                >
+              >;
+            }
+          >;
+        }>;
+        videoSecondary?: StorefrontAPI.Maybe<{
           reference?: StorefrontAPI.Maybe<
             Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
               sources: Array<
@@ -567,87 +566,43 @@ export type HomeQuery = {
         collection?: StorefrontAPI.Maybe<{
           reference?: StorefrontAPI.Maybe<
             Pick<StorefrontAPI.Collection, 'handle' | 'title'> & {
-              products: {
-                nodes: Array<
-                  Pick<
-                    StorefrontAPI.Product,
-                    | 'id'
-                    | 'handle'
-                    | 'title'
-                    | 'productType'
-                    | 'description'
-                    | 'availableForSale'
-                  > & {
-                    options: Array<
-                      Pick<StorefrontAPI.ProductOption, 'name'> & {
-                        optionValues: Array<
-                          Pick<StorefrontAPI.ProductOptionValue, 'name'>
-                        >;
-                      }
-                    >;
-                    bespoke?: StorefrontAPI.Maybe<
-                      Pick<StorefrontAPI.Metafield, 'value'>
-                    >;
-                    edition?: StorefrontAPI.Maybe<
-                      Pick<StorefrontAPI.Metafield, 'value'>
-                    >;
-                    priceRange: {
-                      minVariantPrice: Pick<
-                        StorefrontAPI.MoneyV2,
-                        'amount' | 'currencyCode'
-                      >;
-                      maxVariantPrice: Pick<
-                        StorefrontAPI.MoneyV2,
-                        'amount' | 'currencyCode'
-                      >;
-                    };
-                    images: {
-                      nodes: Array<
+              videos?: StorefrontAPI.Maybe<{
+                references?: StorefrontAPI.Maybe<{
+                  nodes: Array<
+                    Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
+                      sources: Array<
                         Pick<
-                          StorefrontAPI.Image,
-                          'id' | 'url' | 'altText' | 'width' | 'height'
+                          StorefrontAPI.VideoSource,
+                          'url' | 'mimeType' | 'width' | 'height'
                         >
                       >;
-                    };
-                  }
-                >;
-              };
+                      previewImage?: StorefrontAPI.Maybe<
+                        Pick<
+                          StorefrontAPI.Image,
+                          'url' | 'width' | 'height' | 'altText'
+                        >
+                      >;
+                    }
+                  >;
+                }>;
+              }>;
             }
           >;
         }>;
       }>;
     }>;
-    featured?: StorefrontAPI.Maybe<{
+    pieces?: StorefrontAPI.Maybe<{
       references?: StorefrontAPI.Maybe<{
         nodes: Array<
           Pick<
             StorefrontAPI.Product,
-            | 'id'
-            | 'handle'
-            | 'title'
-            | 'productType'
-            | 'description'
-            | 'availableForSale'
+            'id' | 'handle' | 'title' | 'productType' | 'description'
           > & {
-            options: Array<
-              Pick<StorefrontAPI.ProductOption, 'name'> & {
-                optionValues: Array<
-                  Pick<StorefrontAPI.ProductOptionValue, 'name'>
-                >;
-              }
-            >;
             bespoke?: StorefrontAPI.Maybe<
-              Pick<StorefrontAPI.Metafield, 'value'>
-            >;
-            edition?: StorefrontAPI.Maybe<
               Pick<StorefrontAPI.Metafield, 'value'>
             >;
             priceRange: {
               minVariantPrice: Pick<
-                StorefrontAPI.MoneyV2,
-                'amount' | 'currencyCode'
-              >;
-              maxVariantPrice: Pick<
                 StorefrontAPI.MoneyV2,
                 'amount' | 'currencyCode'
               >;
@@ -663,6 +618,21 @@ export type HomeQuery = {
           }
         >;
       }>;
+    }>;
+    featuredVideo?: StorefrontAPI.Maybe<{
+      reference?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Video, 'id' | 'alt'> & {
+          sources: Array<
+            Pick<
+              StorefrontAPI.VideoSource,
+              'url' | 'mimeType' | 'width' | 'height'
+            >
+          >;
+          previewImage?: StorefrontAPI.Maybe<
+            Pick<StorefrontAPI.Image, 'url' | 'width' | 'height' | 'altText'>
+          >;
+        }
+      >;
     }>;
   }>;
   products: {
@@ -1273,7 +1243,7 @@ interface GeneratedQueryTypes {
     return: ShopQuery;
     variables: ShopQueryVariables;
   };
-  '#graphql\n  query Home($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    campaigns: metaobjects(type: "campaign", first: 20, sortKey: "updated_at", reverse: true) {\n      nodes {\n        ...CampaignFields\n      }\n    }\n    feed: metaobject(handle: {type: "product_feed", handle: "main"}) {\n      campaign: field(key: "campaign") {\n        reference {\n          ... on Metaobject {\n            ...CampaignFields\n          }\n        }\n      }\n      featured: field(key: "featured_products") {\n        references(first: 4) {\n          nodes {\n            ...ProductCard\n          }\n        }\n      }\n    }\n    products(first: 12, sortKey: CREATED_AT, reverse: true) {\n      nodes {\n        ...ProductCard\n      }\n    }\n  }\n  #graphql\n  fragment CampaignFields on Metaobject {\n    presenter: field(key: "presenter") { value }\n    title: field(key: "title") { value }\n    credits: field(key: "credits") { value }\n    cta: field(key: "cta_label") { value }\n    featured: field(key: "featured") { value }\n    video: field(key: "video") {\n      reference {\n        ...VideoMedia\n      }\n    }\n    poster: field(key: "poster") {\n      reference {\n        ... on MediaImage {\n          image { url altText width height }\n        }\n      }\n    }\n    collection: field(key: "collection") {\n      reference {\n        ... on Collection {\n          handle\n          title\n          products(first: 4) {\n            nodes {\n              ...ProductCard\n            }\n          }\n        }\n      }\n    }\n  }\n\n  #graphql\n  fragment ProductCard on Product {\n    id\n    handle\n    title\n    productType\n    description\n    availableForSale\n    options {\n      name\n      optionValues {\n        name\n      }\n    }\n    bespoke: metafield(namespace: "custom", key: "bespoke") {\n      value\n    }\n    edition: metafield(namespace: "custom", key: "edition") {\n      value\n    }\n    priceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n      maxVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    images(first: 2) {\n      nodes {\n        id\n        url\n        altText\n        width\n        height\n      }\n    }\n  }\n\n  #graphql\n  fragment VideoMedia on Video {\n    id\n    alt\n    sources {\n      url\n      mimeType\n      width\n      height\n    }\n    previewImage {\n      url\n      width\n      height\n      altText\n    }\n  }\n\n': {
+  '#graphql\n  query Home($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    campaigns: metaobjects(type: "campaign", first: 20, sortKey: "updated_at", reverse: true) {\n      nodes { ...CampaignFields }\n    }\n    feed: metaobject(handle: {type: "product_feed", handle: "main"}) {\n      campaign: field(key: "campaign") {\n        reference {\n          ... on Metaobject { ...CampaignFields }\n        }\n      }\n      pieces: field(key: "featured_pieces") {\n        references(first: 2) {\n          nodes { ...FeaturedPiece }\n        }\n      }\n      featuredVideo: field(key: "featured_video") {\n        reference { ...VideoMedia }\n      }\n    }\n    products(first: 8, sortKey: CREATED_AT, reverse: true) {\n      nodes { ...ProductCard }\n    }\n  }\n  #graphql\n  fragment CampaignFields on Metaobject {\n    title: field(key: "title") { value }\n    cta: field(key: "cta_label") { value }\n    featured: field(key: "featured") { value }\n    video: field(key: "video") { reference { ...VideoMedia } }\n    videoSecondary: field(key: "video_secondary") { reference { ...VideoMedia } }\n    poster: field(key: "poster") {\n      reference {\n        ... on MediaImage {\n          image { url altText width height }\n        }\n      }\n    }\n    collection: field(key: "collection") {\n      reference {\n        ... on Collection {\n          handle\n          title\n          videos: metafield(namespace: "custom", key: "promo_videos") {\n            references(first: 3) {\n              nodes { ...VideoMedia }\n            }\n          }\n        }\n      }\n    }\n  }\n\n  #graphql\n  fragment FeaturedPiece on Product {\n    id\n    handle\n    title\n    productType\n    description\n    bespoke: metafield(namespace: "custom", key: "bespoke") { value }\n    priceRange {\n      minVariantPrice { amount currencyCode }\n    }\n    images(first: 3) {\n      nodes { id url altText width height }\n    }\n  }\n\n  #graphql\n  fragment ProductCard on Product {\n    id\n    handle\n    title\n    productType\n    description\n    availableForSale\n    options {\n      name\n      optionValues {\n        name\n      }\n    }\n    bespoke: metafield(namespace: "custom", key: "bespoke") {\n      value\n    }\n    edition: metafield(namespace: "custom", key: "edition") {\n      value\n    }\n    priceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n      maxVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    images(first: 2) {\n      nodes {\n        id\n        url\n        altText\n        width\n        height\n      }\n    }\n  }\n\n  #graphql\n  fragment VideoMedia on Video {\n    id\n    alt\n    sources {\n      url\n      mimeType\n      width\n      height\n    }\n    previewImage {\n      url\n      width\n      height\n      altText\n    }\n  }\n\n': {
     return: HomeQuery;
     variables: HomeQueryVariables;
   };

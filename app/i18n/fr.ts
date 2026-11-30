@@ -82,6 +82,7 @@ export const fr: Dictionary = {
   'l10n.autoApply': 'La page se met à jour dès votre choix.',
   'home.discover': 'Découvrir la collection',
   'home.featuredTitle': 'À la une',
+  'home.featuredPieces': 'Pièces à l’honneur',
   'home.viewAll': 'Voir toutes les pièces',
 
   'feed.title': 'Pièces',
